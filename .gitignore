@@ -1,0 +1,5 @@
+__pycache__
+.venv
+waveform.duckdb
+waveform.duckdb.wal
+*.fst

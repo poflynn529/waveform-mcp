@@ -1,0 +1,11 @@
+[project]
+name = "waveform-mcp"
+version = "0.1.0"
+description = "MCP server that ingests digital simulation waveforms (VCD/FST) into DuckDB and exposes query tools."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "duckdb>=1.5.2",
+    "mcp>=1.27.0",
+    "pywellen>=0.20.5",
+]
