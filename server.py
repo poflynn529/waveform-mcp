@@ -7,9 +7,11 @@ structured so an LLM can reason about signals effectively.
 
 from __future__ import annotations
 
-from mcp.server.fastmcp import FastMCP
+import time
 
-from tools.load import load_waveform as _load_waveform
+from mcp.server.fastmcp import Context, FastMCP
+
+from ingest import ingest
 from tools.query import query as _query
 from tools.signals import list_signals as _list_signals
 from tools.snapshot import get_snapshot as _get_snapshot
@@ -38,7 +40,7 @@ mcp = FastMCP("waveform-mcp", instructions=_SERVER_INSTRUCTIONS)
 
 
 @mcp.tool()
-def load_waveform(path: str) -> str:
+async def load_waveform(path: str, ctx: Context) -> str:
     """Ingest a VCD or FST file into the waveform database.
 
     Replaces any previously loaded waveform. Runs synchronously.
@@ -49,7 +51,22 @@ def load_waveform(path: str) -> str:
     Returns:
         Summary — number of signals and events ingested, timescale if available.
     """
-    return _load_waveform(path)
+    await ctx.info(f"Loading waveform: {path}")
+    t0 = time.perf_counter()
+    result = ingest(path)
+    elapsed = time.perf_counter() - t0
+    await ctx.info(f"Loaded {result.num_signals} signals, {result.num_events} events in {elapsed:.1f}s")
+
+    parts = [
+        f"Loaded {result.file_format} waveform: {result.path}",
+        f"signals: {result.num_signals}",
+        f"events:  {result.num_events}",
+    ]
+    if result.t_min is not None and result.t_max is not None:
+        parts.append(f"time range: {result.t_min} .. {result.t_max} ticks")
+    if result.timescale:
+        parts.append(f"timescale: {result.timescale}")
+    return "\n".join(parts)
 
 
 @mcp.tool()
