@@ -3,3 +3,4 @@ __pycache__
 waveform.duckdb
 waveform.duckdb.wal
 *.fst
+*.vcd
