@@ -1,5 +1,6 @@
 __pycache__
 .venv
+.benchmarks
 .pytest_cache
 waveform.duckdb
 waveform.duckdb.wal
