@@ -16,7 +16,7 @@ import tempfile
 
 from tests.conftest import REPO_ROOT
 
-from ingest import ingest
+from waveform_mcp.loader import ingest
 
 
 def _fresh_db() -> str:

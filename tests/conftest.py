@@ -17,7 +17,7 @@ import pytest
 _test_db = tempfile.mktemp(suffix=".duckdb")
 os.environ["WAVEFORM_MCP_DB"] = _test_db
 
-from server import mcp as server_app  # noqa: E402
+from waveform_mcp.server import mcp as server_app  # noqa: E402
 
 TESTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TESTS_DIR.parent

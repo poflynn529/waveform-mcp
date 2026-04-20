@@ -10,7 +10,7 @@ import asyncio
 
 import pytest
 
-from ingest import ingest, IngestResult
+from waveform_mcp.loader import ingest, IngestResult
 
 
 @pytest.fixture(scope="session")

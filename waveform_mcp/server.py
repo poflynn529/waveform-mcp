@@ -11,11 +11,11 @@ import time
 
 from mcp.server.fastmcp import Context, FastMCP
 
-from ingest import ingest
-from tools.query import query as _query
-from tools.signals import list_signals as _list_signals
-from tools.snapshot import get_snapshot as _get_snapshot
-from tools.transitions import get_transitions as _get_transitions
+from waveform_mcp.loader import ingest
+from waveform_mcp.tools.query import query as _query
+from waveform_mcp.tools.signals import list_signals as _list_signals
+from waveform_mcp.tools.snapshot import get_snapshot as _get_snapshot
+from waveform_mcp.tools.transitions import get_transitions as _get_transitions
 
 _SERVER_INSTRUCTIONS = """\
 You have access to a digital simulation waveform database.

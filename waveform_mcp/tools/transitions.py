@@ -6,8 +6,8 @@ from collections.abc import Sequence
 
 import duckdb
 
-from db import get_connection, has_waveform
-from tools.formatting import render_table
+from waveform_mcp.db import get_connection, has_waveform
+from waveform_mcp.tools.formatting import render_table
 
 
 def get_transitions(
