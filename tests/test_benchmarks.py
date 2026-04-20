@@ -24,13 +24,13 @@ def _fresh_db() -> str:
     return tempfile.mktemp(suffix=".duckdb")
 
 
-def test_bench_load_vcd(benchmark):
-    """Benchmark ingestion of dump-small.vcd (33 signals, ~19k events)."""
-    vcd = str(REPO_ROOT / "dump-small.vcd")
+def test_bench_load_fst(benchmark):
+    """Benchmark ingestion of dump.fst (33 signals, ~3.1M events)."""
+    fst = str(REPO_ROOT / "dump.fst")
 
     def do_ingest():
         db = _fresh_db()
-        return ingest(vcd, db_path=db)
+        return ingest(fst, db_path=db)
 
-    result = benchmark.pedantic(do_ingest, rounds=1, iterations=1, warmup_rounds=0)
+    result = benchmark.pedantic(do_ingest, rounds=5, iterations=1, warmup_rounds=0)
     assert result.num_signals == 33
